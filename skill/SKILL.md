@@ -1,10 +1,10 @@
 ---
-name: durable-request
-author: Heng Shi <heng.shi@enflame-tech.com>
-description: Universal end-of-task continuation gate. Forces every agent turn that completes work to present an interactive checkpoint (AskQuestion or conversational) instead of silently finishing. Applies to ALL tasks — coding, writing, debugging, research, analysis, refactoring, any prompt. Use always, on every task completion, before ending any turn where work was performed.
+name: feynman-flow
+author: codes1gn <github@codes1gn.com>
+description: Checkpoint-based agent workflow inspired by Feynman's explain-like-a-child technique. Forces every agent turn that completes work to present an interactive checkpoint (AskQuestion or conversational) instead of silently finishing. Applies to ALL tasks — coding, writing, debugging, research, analysis, refactoring, any prompt. Use always, on every task completion, before ending any turn where work was performed.
 ---
 
-# Durable Request — Never End Silently
+# Feynman Flow — Never End Silently
 
 <EXTREMELY-IMPORTANT>
 ## The One Rule
@@ -26,7 +26,7 @@ This applies to:
 
 ## Checkpoint Architecture
 
-durable-request uses platform-specific blocking checkpoints:
+feynman-flow uses platform-specific blocking checkpoints:
 
 ```
 Cursor Editor               Cursor CLI                    Subagent / Other
@@ -126,7 +126,7 @@ Rules:
 </EXTREMELY-IMPORTANT>
 
 ```bash
-bash ~/.cursor/skills/durable-request/checkpoint.sh \
+bash ~/.cursor/skills/feynman-flow/checkpoint.sh \
   "Task completed. What would you like to do next?" \
   "Run tests" \
   "Iterate on the implementation" \
@@ -146,7 +146,7 @@ Rules:
 - First argument is the prompt (1-2 sentence summary + "What would you like to do next?")
 - Subsequent arguments are context-adapted options
 - The script automatically appends "I'll type my own instruction" as the last choice
-- The script returns `[durable-request] User responded: <choice>` — use this to continue
+- The script returns `[feynman-flow] User responded: <choice>` — use this to continue
 - If tmux is not available, the script auto-selects the first option
 
 **How it works:** The Shell call blocks while `checkpoint.sh` creates a tmux split pane running `checkpoint-ui.sh`. The user sees an interactive prompt in the bottom pane, selects an option, and the pane auto-closes. The agent reads the response and continues — same request, same context.
@@ -168,17 +168,17 @@ Same pattern, adapted to OpenCode's schema.
 #### If the tool SUCCEEDED:
 
 For `AskQuestion` / `AskUserQuestion` / `question`:
-> **[durable-request]** Called `AskQuestion` — your selection was received. Continuing in the same request.
+> **[feynman-flow]** Called `AskQuestion` — your selection was received. Continuing in the same request.
 
-For `checkpoint.sh` (CLI): The output contains `[durable-request] User responded: <choice>`. Parse the choice and continue:
-> **[durable-request]** Called `checkpoint.sh` — user responded: "<choice>". Continuing.
+For `checkpoint.sh` (CLI): The output contains `[feynman-flow] User responded: <choice>`. Parse the choice and continue:
+> **[feynman-flow]** Called `checkpoint.sh` — user responded: "<choice>". Continuing.
 
 Then execute the user's selected action. After completing it, loop back to Step 1 (register new checkpoint todo → checkpoint again → ...). Continue until the user selects "done."
 
 #### If `checkpoint.sh` FAILED (no tmux / error):
 
 The script auto-selects the first option and prints setup instructions. Tell the user:
-> **[durable-request]** `checkpoint.sh` requires tmux. Run `cursor-agent` inside tmux: `tmux new-session -A -s cursor -- cursor-agent`
+> **[feynman-flow]** `checkpoint.sh` requires tmux. Run `cursor-agent` inside tmux: `tmux new-session -A -s cursor -- cursor-agent`
 
 The agent continues with the auto-selected option.
 
@@ -186,7 +186,7 @@ The agent continues with the auto-selected option.
 
 Only subagents lack Shell access. In this case, present conversational fallback:
 
-> **[durable-request]** Running as a subagent. Presenting checkpoint.
+> **[feynman-flow]** Running as a subagent. Presenting checkpoint.
 
 ```
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -325,7 +325,7 @@ For tasks with multiple steps:
 
 This skill does NOT override task-specific loop behavior. Skills with their own loop/continuation logic (e.g., tuning sweeps, FSM engines) take precedence internally. This checkpoint applies at task boundaries when those skills complete.
 
-**Priority:** Task-specific loops > durable-request (at task boundaries only)
+**Priority:** Task-specific loops > feynman-flow (at task boundaries only)
 
 ## What This Skill Is NOT
 

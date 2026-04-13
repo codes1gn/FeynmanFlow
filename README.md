@@ -1,18 +1,18 @@
 <p align="center">
-  <h1 align="center">durable-request</h1>
+  <h1 align="center">Feynman Flow</h1>
   <p align="center">
-    <strong>Get more out of every AI agent request.</strong>
+    <strong>Checkpoint-based agent workflow with explain-like-a-child simplicity.</strong>
   </p>
 </p>
 
 <p align="center">
-  <a href="http://git.enflame.cn/skills/durablerequest/-/blob/main/LICENSE"><img alt="License: Apache 2.0" src="https://img.shields.io/badge/License-Apache%202.0-blue.svg"></a>
-  <a href="http://git.enflame.cn/skills/durablerequest"><img alt="Stars" src="https://img.shields.io/badge/Stars-0-blue"></a>
-  <a href="http://git.enflame.cn/skills/durablerequest/-/issues"><img alt="Issues" src="https://img.shields.io/badge/Issues-0-red"></a>
+  <a href="http://github.com/codes1gn/FeynmanFlow/blob/main/LICENSE"><img alt="License: Apache 2.0" src="https://img.shields.io/badge/License-Apache%202.0-blue.svg"></a>
+  <a href="http://github.com/codes1gn/FeynmanFlow"><img alt="Stars" src="https://img.shields.io/badge/Stars-0-blue"></a>
+  <a href="http://github.com/codes1gn/FeynmanFlow/issues"><img alt="Issues" src="https://img.shields.io/badge/Issues-0-red"></a>
 </p>
 
 <p align="center">
-  <a href="http://10.12.114.217:3456/durable-request/">Website</a> &bull;
+  <a href="#">Website</a> &bull;
   <a href="#why">Why</a> &bull;
   <a href="#installation">Install</a> &bull;
   <a href="#quantified-results">Results</a> &bull;
@@ -48,7 +48,7 @@ Without this skill:                         With this skill:
   5 requests, 5 things done.
 ```
 
-With durable-request installed, the agent asks what to do next instead of stopping. You stay in the same session, keep the context, and get more done per request.
+With feynman-flow installed, the agent asks what to do next instead of stopping. You stay in the same session, keep the context, and get more done per request.
 
 ## What It Does
 
@@ -132,15 +132,15 @@ Validated across **3 epochs** with **170 total subagent experiments**.
 
 ```bash
 # 1. Clone the repo
-git clone git@git.enflame.cn:skills/durablerequest.git /tmp/durable-request
+git clone git@github.com:codes1gn/FeynmanFlow.git /tmp/feynman-flow
 
 # 2. Install to Cursor (personal scope)
-DIR=~/.cursor/skills/durable-request && mkdir -p "$DIR" && \
-cp /tmp/durable-request/skill/{SKILL.md,checkpoint.sh,checkpoint-ui.sh} "$DIR/" && \
+DIR=~/.cursor/skills/feynman-flow && mkdir -p "$DIR" && \
+cp /tmp/feynman-flow/skill/{SKILL.md,checkpoint.sh,checkpoint-ui.sh} "$DIR/" && \
 chmod +x "$DIR/checkpoint.sh" "$DIR/checkpoint-ui.sh"
 
 # 3. Clean up
-rm -rf /tmp/durable-request
+rm -rf /tmp/feynman-flow
 ```
 
 ### For Agents (Recommended)
@@ -148,7 +148,7 @@ rm -rf /tmp/durable-request
 Paste this into any AI agent chat — it will install itself:
 
 ```
-Install durable-request: clone git@git.enflame.cn:skills/durablerequest.git,
+Install feynman-flow: clone git@github.com:codes1gn/FeynmanFlow.git,
 then copy the skill/ folder contents into the appropriate skill directories.
 See install.md in the repo for the full list of platform paths.
 ```
@@ -158,17 +158,17 @@ The agent handles everything: cloning the repo, creating directories, and copyin
 ### Manual (All Platforms)
 
 ```bash
-# 1. Clone the repo (SSH — requires git.enflame.cn account)
-git clone git@git.enflame.cn:skills/durablerequest.git /tmp/durable-request
+# 1. Clone the repo
+git clone git@github.com:codes1gn/FeynmanFlow.git /tmp/feynman-flow
 
 # 2. Pick your platform directory and copy
-DIR=~/.cursor/skills/durable-request   # ← change for your platform
+DIR=~/.cursor/skills/feynman-flow   # ← change for your platform
 mkdir -p "$DIR"
-cp /tmp/durable-request/skill/{SKILL.md,checkpoint.sh,checkpoint-ui.sh} "$DIR/"
+cp /tmp/feynman-flow/skill/{SKILL.md,checkpoint.sh,checkpoint-ui.sh} "$DIR/"
 chmod +x "$DIR/checkpoint.sh" "$DIR/checkpoint-ui.sh"
 
 # 3. Clean up
-rm -rf /tmp/durable-request
+rm -rf /tmp/feynman-flow
 ```
 
 See [install.md](install.md) for all platform paths.
@@ -278,15 +278,15 @@ The skill **adapts its options contextually** based on what was just completed:
 
 ## Integration with Existing Skills
 
-durable-request is **additive** — it doesn't interfere with task-specific loop behavior:
+feynman-flow is **additive** — it doesn't interfere with task-specific loop behavior:
 
 ```
 Priority:
   1. Task-specific skill loops (within the task)
-  2. durable-request checkpoint (at task boundaries only)
+  2. feynman-flow checkpoint (at task boundaries only)
 ```
 
-Skills with their own continuation logic (tuning sweeps, FSM engines, etc.) take precedence internally. durable-request activates only when those skills reach their own completion point.
+Skills with their own continuation logic (tuning sweeps, FSM engines, etc.) take precedence internally. feynman-flow activates only when those skills reach their own completion point.
 
 ---
 
@@ -341,7 +341,7 @@ python3 harness/checkpoint_cli.py verify --file output.txt
 ## Repository Structure
 
 ```
-durable-request/
+feynman-flow/
 ├── README.md                          # This file
 ├── install.md                         # LLM-readable installation guide
 ├── skill/
@@ -389,14 +389,14 @@ Found a platform we should support? Have ideas for better checkpoint options? Op
 
 [Apache License 2.0](LICENSE)
 
-Copyright 2026 Enflame Intelligence Technologies Co., Ltd.
+Copyright 2026 codes1gn.
 
 ## Author
 
-**Heng Shi** / [@heng.shi](http://git.enflame.cn/heng.shi)
+**codes1gn** / [@codes1gn](https://github.com/codes1gn)
 
 ---
 
 <p align="center">
-  <sub>Built with data-driven skill design. Every claim backed by evidence from 170 agent experiments across 3 epochs.</sub>
+  <sub>Built with data-driven skill design. Inspired by Feynman's explain-like-a-child technique.</sub>
 </p>

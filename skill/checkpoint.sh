@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-# durable-request checkpoint — interactive CLI checkpoint via tmux split pane
+# feynman-flow checkpoint — interactive CLI checkpoint via tmux split pane
 #
-# Author: Heng Shi <heng.shi@enflame-tech.com>
+# Author: codes1gn
 #
 # Called by the agent via the Shell tool. Creates a tmux split pane where
 # the user selects their next action, then returns their choice to the agent.
@@ -101,28 +101,28 @@ elif command -v tmux &>/dev/null; then
 fi
 
 if [ -n "$TMUX_TARGET" ]; then
-  echo "[durable-request] Opening checkpoint in tmux pane ($TMUX_TARGET)..."
-  echo "[durable-request] Waiting for user response..."
+  echo "[feynman-flow] Opening checkpoint in tmux pane ($TMUX_TARGET)..."
+  echo "[feynman-flow] Waiting for user response..."
   # Launch UI in a split pane (bottom, 14 lines)
   tmux split-window -t "$TMUX_TARGET" -v -l 14 \
     "bash '$UI_SCRIPT' '$SKILL_DIR'" 2>/dev/null || {
-    echo "[durable-request] ERROR: Failed to create tmux split pane."
-    echo "[durable-request] Falling back to non-interactive mode."
+    echo "[feynman-flow] ERROR: Failed to create tmux split pane."
+    echo "[feynman-flow] Falling back to non-interactive mode."
     echo "${OPTIONS[0]}" > "$ANSWER_FILE"
     rm -f "$LOCK_FILE"
-    echo "[durable-request] Auto-selected: ${OPTIONS[0]}"
+    echo "[feynman-flow] Auto-selected: ${OPTIONS[0]}"
     exit 0
   }
 else
-  echo "[durable-request] ERROR: tmux session not found."
-  echo "[durable-request] For CLI checkpoints, run cursor-agent inside tmux:"
-  echo "[durable-request]   tmux new-session -- cursor-agent"
-  echo "[durable-request] Or add this alias to ~/.bashrc:"
-  echo "[durable-request]   alias cursor-agent='tmux new-session -A -s cursor -- cursor-agent'"
-  echo "[durable-request] Falling back to non-interactive mode."
+  echo "[feynman-flow] ERROR: tmux session not found."
+  echo "[feynman-flow] For CLI checkpoints, run cursor-agent inside tmux:"
+  echo "[feynman-flow]   tmux new-session -- cursor-agent"
+  echo "[feynman-flow] Or add this alias to ~/.bashrc:"
+  echo "[feynman-flow]   alias cursor-agent='tmux new-session -A -s cursor -- cursor-agent'"
+  echo "[feynman-flow] Falling back to non-interactive mode."
   echo "${OPTIONS[0]}" > "$ANSWER_FILE"
   rm -f "$LOCK_FILE"
-  echo "[durable-request] Auto-selected: ${OPTIONS[0]}"
+  echo "[feynman-flow] Auto-selected: ${OPTIONS[0]}"
   exit 0
 fi
 
@@ -135,13 +135,13 @@ while [ ! -f "$ANSWER_FILE" ] && [ "$ELAPSED" -lt "$TIMEOUT" ]; do
   sleep 0.25
   ELAPSED=$((ELAPSED + 1))
   if [ $((ELAPSED % KEEPALIVE_INTERVAL)) -eq 0 ]; then
-    echo "[durable-request] Still waiting for user response... ($((ELAPSED / 4))s)"
+    echo "[feynman-flow] Still waiting for user response... ($((ELAPSED / 4))s)"
   fi
 done
 
 if [ ! -f "$ANSWER_FILE" ]; then
-  echo "[durable-request] Timeout waiting for user response."
-  echo "[durable-request] Auto-selected: ${OPTIONS[0]}"
+  echo "[feynman-flow] Timeout waiting for user response."
+  echo "[feynman-flow] Auto-selected: ${OPTIONS[0]}"
   echo "${OPTIONS[0]}" > "$ANSWER_FILE"
 fi
 
@@ -150,6 +150,6 @@ ANSWER=$(cat "$ANSWER_FILE")
 rm -f "$ANSWER_FILE" "$LOCK_FILE" "$QUESTION_FILE"
 
 echo ""
-echo "[durable-request] ================================"
-echo "[durable-request] User responded: $ANSWER"
-echo "[durable-request] ================================"
+echo "[feynman-flow] ================================"
+echo "[feynman-flow] User responded: $ANSWER"
+echo "[feynman-flow] ================================"

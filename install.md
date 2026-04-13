@@ -1,4 +1,4 @@
-# Durable Request — Installation Guide
+# Feynman Flow — Installation Guide
 
 This guide is designed to be read and executed by an LLM agent.
 
@@ -11,10 +11,10 @@ Two components:
 
 ## Step 1: Clone the Repository
 
-Clone the repo via SSH (requires a git.enflame.cn account with SSH key configured):
+Clone the repo:
 
 ```bash
-git clone git@git.enflame.cn:skills/durablerequest.git /tmp/durable-request-repo
+git clone git@github.com:codes1gn/FeynmanFlow.git /tmp/feynman-flow-repo
 ```
 
 ## Step 2: Install to Agent Skill Directories
@@ -25,20 +25,20 @@ Install to **project-level** (current directory) and **personal** (`~`) for each
 
 | Platform | Project path | Personal path |
 |----------|-------------|---------------|
-| Cursor | `.cursor/skills/durable-request/` | `~/.cursor/skills/durable-request/` |
-| Claude Code | `.claude/skills/durable-request/` | `~/.claude/skills/durable-request/` |
-| GitHub Copilot | `.github/copilot/skills/durable-request/` | `~/.github/copilot/skills/durable-request/` |
-| OpenAI Codex | `.codex/skills/durable-request/` | `~/.codex/skills/durable-request/` |
-| Google Gemini CLI | `.gemini/skills/durable-request/` | `~/.gemini/skills/durable-request/` |
-| Windsurf | `.windsurf/skills/durable-request/` | `~/.windsurf/skills/durable-request/` |
-| Aider | `.aider/skills/durable-request/` | `~/.aider/skills/durable-request/` |
-| Cody | `.cody/skills/durable-request/` | `~/.cody/skills/durable-request/` |
-| Continue | `.continue/skills/durable-request/` | `~/.continue/skills/durable-request/` |
+| Cursor | `.cursor/skills/feynman-flow/` | `~/.cursor/skills/feynman-flow/` |
+| Claude Code | `.claude/skills/feynman-flow/` | `~/.claude/skills/feynman-flow/` |
+| GitHub Copilot | `.github/copilot/skills/feynman-flow/` | `~/.github/copilot/skills/feynman-flow/` |
+| OpenAI Codex | `.codex/skills/feynman-flow/` | `~/.codex/skills/feynman-flow/` |
+| Google Gemini CLI | `.gemini/skills/feynman-flow/` | `~/.gemini/skills/feynman-flow/` |
+| Windsurf | `.windsurf/skills/feynman-flow/` | `~/.windsurf/skills/feynman-flow/` |
+| Aider | `.aider/skills/feynman-flow/` | `~/.aider/skills/feynman-flow/` |
+| Cody | `.cody/skills/feynman-flow/` | `~/.cody/skills/feynman-flow/` |
+| Continue | `.continue/skills/feynman-flow/` | `~/.continue/skills/feynman-flow/` |
 
 For each directory in the table above, run:
 
 ```bash
-mkdir -p <directory> && cp /tmp/durable-request-repo/skill/SKILL.md <directory>/SKILL.md
+mkdir -p <directory> && cp /tmp/feynman-flow-repo/skill/SKILL.md <directory>/SKILL.md
 ```
 
 ## Step 3: Install CLI Checkpoint Tool (Cursor CLI only)
@@ -50,10 +50,10 @@ The CLI checkpoint tool enables true blocking interactive checkpoints in Cursor 
 ### 3a: Copy checkpoint scripts from the cloned repo
 
 ```bash
-cp /tmp/durable-request-repo/skill/checkpoint.sh ~/.cursor/skills/durable-request/checkpoint.sh
-cp /tmp/durable-request-repo/skill/checkpoint-ui.sh ~/.cursor/skills/durable-request/checkpoint-ui.sh
-chmod +x ~/.cursor/skills/durable-request/checkpoint.sh
-chmod +x ~/.cursor/skills/durable-request/checkpoint-ui.sh
+cp /tmp/feynman-flow-repo/skill/checkpoint.sh ~/.cursor/skills/feynman-flow/checkpoint.sh
+cp /tmp/feynman-flow-repo/skill/checkpoint-ui.sh ~/.cursor/skills/feynman-flow/checkpoint-ui.sh
+chmod +x ~/.cursor/skills/feynman-flow/checkpoint.sh
+chmod +x ~/.cursor/skills/feynman-flow/checkpoint-ui.sh
 ```
 
 ### 3b: Set up tmux + locale (required for Cursor CLI)
@@ -86,7 +86,7 @@ If tmux is already running, kill it so it picks up the new config: `tmux kill-se
 ### 3c: Verify checkpoint scripts
 
 ```bash
-ls -la ~/.cursor/skills/durable-request/checkpoint*.sh
+ls -la ~/.cursor/skills/feynman-flow/checkpoint*.sh
 ```
 
 ## Step 4: Verify
@@ -94,15 +94,15 @@ ls -la ~/.cursor/skills/durable-request/checkpoint*.sh
 Confirm the file exists in at least one location:
 
 ```bash
-ls ~/.cursor/skills/durable-request/SKILL.md 2>/dev/null \
-  || ls .cursor/skills/durable-request/SKILL.md 2>/dev/null \
+ls ~/.cursor/skills/feynman-flow/SKILL.md 2>/dev/null \
+  || ls .cursor/skills/feynman-flow/SKILL.md 2>/dev/null \
   && echo "Installation verified." || echo "Not found in Cursor paths — check other platform paths."
 ```
 
 Confirm the CLI checkpoint tool is installed (Cursor CLI only):
 
 ```bash
-ls ~/.cursor/skills/durable-request/checkpoint.sh 2>/dev/null \
+ls ~/.cursor/skills/feynman-flow/checkpoint.sh 2>/dev/null \
   && echo "CLI checkpoint tool verified." \
   || echo "CLI checkpoint not installed (optional, Cursor CLI only)."
 ```
@@ -114,7 +114,7 @@ The skill is active the next time you start an agent session. No config changes 
 ## Cleanup
 
 ```bash
-rm -rf /tmp/durable-request-repo
+rm -rf /tmp/feynman-flow-repo
 ```
 
 ## Uninstall
@@ -122,10 +122,10 @@ rm -rf /tmp/durable-request-repo
 To remove the skill, delete the installed directories:
 
 ```bash
-rm -rf ~/.cursor/skills/durable-request \
-       ~/.claude/skills/durable-request \
-       ~/.github/copilot/skills/durable-request \
-       .cursor/skills/durable-request \
-       .claude/skills/durable-request
+rm -rf ~/.cursor/skills/feynman-flow \
+       ~/.claude/skills/feynman-flow \
+       ~/.github/copilot/skills/feynman-flow \
+       .cursor/skills/feynman-flow \
+       .claude/skills/feynman-flow
 # ... repeat for other platforms as needed
 ```

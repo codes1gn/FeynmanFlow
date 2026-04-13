@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# durable-request checkpoint UI — runs inside a tmux split pane
-# Author: Heng Shi
+# feynman-flow checkpoint UI — runs inside a tmux split pane
+# Author: codes1gn
 
 set -euo pipefail
 
@@ -10,7 +10,7 @@ ANSWER_FILE="$SKILL_DIR/.ckpt-answer"
 LOCK_FILE="$SKILL_DIR/.ckpt-lock"
 
 if [ ! -f "$QUESTION_FILE" ]; then
-  echo "[durable-request] No question file found. Exiting."
+  echo "[feynman-flow] No question file found. Exiting."
   rm -f "$LOCK_FILE"
   exit 1
 fi
@@ -26,7 +26,7 @@ tput rmacs 2>/dev/null || true
 printf '\033[0m\033(B' 2>/dev/null || true
 
 echo ""
-echo "  === [durable-request] Checkpoint ==="
+echo "  === [feynman-flow] Checkpoint ==="
 echo ""
 echo "  $PROMPT"
 echo ""
