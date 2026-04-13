@@ -1,7 +1,7 @@
 ---
 name: feynman-flow
 author: codes1gn <github@codes1gn.com>
-description: Checkpoint-based agent workflow inspired by Feynman's explain-like-a-child technique. Forces every agent turn that completes work to present an interactive checkpoint (AskQuestion or conversational) instead of silently finishing. Applies to ALL tasks — coding, writing, debugging, research, analysis, refactoring, any prompt. Use always, on every task completion, before ending any turn where work was performed.
+description: Checkpoint-based agent workflow inspired by Feynman's explain-like-a-child technique. Forces every agent turn that completes work to present an interactive checkpoint using the environment's builtin interactive tool instead of silently finishing. Applies to ALL tasks — coding, writing, debugging, research, analysis, refactoring, any prompt. Use always, on every task completion, before ending any turn where work was performed.
 ---
 
 # Feynman Flow — Never End Silently
@@ -82,7 +82,7 @@ Detect your environment and attempt the appropriate interactive tool. **Always t
 <EXTREMELY-IMPORTANT>
 **In Cursor CLI: ALWAYS use `checkpoint.sh` via Shell. NEVER use conversational fallback (numbered text options).**
 If `AskQuestion` fails, that confirms you are in CLI — call `checkpoint.sh` immediately.
-Conversational fallback is ONLY for subagents that lack Shell access.
+Conversational fallback is ONLY for environments that lack BOTH a builtin interactive checkpoint tool and Shell-based checkpoint support.
 </EXTREMELY-IMPORTANT>
 
 #### Cursor Editor (IDE): Call `AskQuestion`
@@ -157,7 +157,11 @@ Same pattern, adapted to Claude Code's schema.
 
 #### OpenCode: Call `question`
 
-Same pattern, adapted to OpenCode's schema.
+In OpenCode, `question` is the required checkpoint mechanism. Do not use conversational
+fallback when `question` is available.
+
+Use a single question with concise context-adapted options and let the built-in custom
+answer path handle freeform follow-up.
 
 ### Step 3: Handle the Result — VERBOSE and EXPLICIT
 
@@ -168,7 +172,7 @@ Same pattern, adapted to OpenCode's schema.
 #### If the tool SUCCEEDED:
 
 For `AskQuestion` / `AskUserQuestion` / `question`:
-> **[feynman-flow]** Called `AskQuestion` — your selection was received. Continuing in the same request.
+> **[feynman-flow]** Called the builtin interactive checkpoint tool — your selection was received. Continuing in the same request.
 
 For `checkpoint.sh` (CLI): The output contains `[feynman-flow] User responded: <choice>`. Parse the choice and continue:
 > **[feynman-flow]** Called `checkpoint.sh` — user responded: "<choice>". Continuing.
@@ -182,9 +186,10 @@ The script auto-selects the first option and prints setup instructions. Tell the
 
 The agent continues with the auto-selected option.
 
-#### If NO `Shell` available (subagent only):
+#### If NO interactive tool exists at all (subagent only):
 
-Only subagents lack Shell access. In this case, present conversational fallback:
+Only use conversational fallback when there is no builtin interactive tool for the
+environment and no Shell-based checkpoint path.
 
 > **[feynman-flow]** Running as a subagent. Presenting checkpoint.
 
@@ -204,8 +209,9 @@ Only subagents lack Shell access. In this case, present conversational fallback:
 ```
 
 <EXTREMELY-IMPORTANT>
-**Conversational fallback (numbered text in response) is ONLY for subagents that lack Shell access.**
-If you have `Shell`, you MUST use `checkpoint.sh`. NEVER output conversational fallback when Shell is available.
+**Conversational fallback (numbered text in response) is ONLY for subagents that lack BOTH a builtin interactive tool and Shell access.**
+If you are in OpenCode and `question` is available, you MUST use `question`.
+If you have `Shell`, you MUST use `checkpoint.sh` in Cursor CLI. NEVER output conversational fallback when an environment-native checkpoint tool is available.
 </EXTREMELY-IMPORTANT>
 
 ### The TodoWrite + Checkpoint Reinforcement Pattern
@@ -228,7 +234,7 @@ The key insight: calling `TodoWrite` and the checkpoint **together in the same t
 - **IDE**: `AskQuestion` blocks turn, user responds, mark todo complete, continue
 - **CLI**: `checkpoint.sh` via Shell blocks, user responds in tmux pane, continue
 - **CLI (AskQuestion tried first and failed)**: immediately call `checkpoint.sh`
-- **Subagent**: conversational fallback in text
+- **Subagent with no interactive tools**: conversational fallback in text
 
 This is **not optional**. Always pair TodoWrite with the checkpoint.
 
@@ -244,8 +250,8 @@ These thoughts mean STOP — you're about to end silently:
 | "I already explained what I did" | Explanation ≠ checkpoint. Still ask. |
 | "The output speaks for itself" | Never assume. Present options. |
 | "They'll ask if they want more" | YOUR job to offer. Don't shift burden. |
-| "I'm a subagent, I just return results" | Still present the fallback. Say WHY AskQuestion is unavailable. |
-| "AskQuestion isn't available" | Say so explicitly, then use fallback. NEVER silently skip. |
+| "I'm a subagent, I just return results" | Still present a checkpoint. Use builtin interactive tools if available; only use text fallback if none exist. |
+| "AskQuestion isn't available" | Check for the environment's actual interactive tool (`question`, `AskUserQuestion`, or `checkpoint.sh`) before any fallback. |
 | "TodoWrite is overhead" | TodoWrite is the anchor that prevents silent endings. Always use it. |
 
 ## Contextual Adaptation
@@ -308,7 +314,7 @@ For tasks with multiple steps:
 └──────────────────────────────────────────────────────────────┘
 ```
 
-### Subagent / Other (conversational fallback)
+### Subagent / Other (only when no interactive tools exist)
 
 ```
 ┌──────────────────────────────────────────────────────────────┐

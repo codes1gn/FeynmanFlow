@@ -40,7 +40,7 @@ const releases: Release[] = [
     date: "2026-04-10",
     highlight: "Initial Release",
     entries: [
-      { type: "added", text: "durable-request skill — universal end-of-task continuation gate" },
+      { type: "added", text: "Feynman Flow skill — universal end-of-task continuation gate" },
       { type: "added", text: "AskQuestion integration for Cursor editor" },
       { type: "added", text: "AskUserQuestion integration for Claude Code" },
       { type: "added", text: "question tool integration for OpenCode" },
@@ -76,7 +76,7 @@ export function Changelog() {
             Changelog
           </h1>
           <p className="text-lg text-[var(--muted-foreground)]">
-            All notable changes to durable-request, documented with care.
+            All notable changes to Feynman Flow, documented with care.
           </p>
         </motion.div>
 

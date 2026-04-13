@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # feynman-flow checkpoint UI — runs inside a tmux split pane
-# Author: codes1gn
+# Author: Heng Shi <codes1gn@github.com>
 
 set -euo pipefail
 

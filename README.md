@@ -393,7 +393,7 @@ Copyright 2026 codes1gn.
 
 ## Author
 
-**codes1gn** / [@codes1gn](https://github.com/codes1gn)
+**Heng Shi** (`codes1gn@github.com`)
 
 ---
 

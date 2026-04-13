@@ -1,11 +1,11 @@
 import { ScrollReveal } from "./ScrollReveal";
 import { CodeEditor } from "./CodeEditor";
 
-const installCmd = `# One command. That's it.
-curl -fsSL https://raw.githubusercontent.com/anthropics/durable-request/main/install.sh | sh
-
-# Or manually:
-cp skill/SKILL.md .cursor/skills/durable-request/SKILL.md`;
+const installCmd = `# Cursor example
+git clone https://github.com/codes1gn/FeynmanFlow.git /tmp/feynman-flow
+mkdir -p ~/.cursor/skills/feynman-flow
+cp /tmp/feynman-flow/skill/{SKILL.md,checkpoint.sh,checkpoint-ui.sh} ~/.cursor/skills/feynman-flow/
+chmod +x ~/.cursor/skills/feynman-flow/checkpoint.sh ~/.cursor/skills/feynman-flow/checkpoint-ui.sh`;
 
 const stats = [
   {
@@ -52,11 +52,11 @@ export function ROISection() {
               ROI
             </div>
             <h2 id="install" className="text-4xl sm:text-5xl font-extrabold tracking-tight">
-              Try <span className="text-gradient">Durable Request</span> Today
+              Install <span className="text-gradient">Feynman Flow</span>
             </h2>
             <p className="mt-4 text-lg text-[var(--muted-foreground)] max-w-2xl mx-auto">
-              One file turns every agent interaction from a one-shot into a sustained work session.
-              More work per request = fewer context switches = less wasted tokens.
+              Add one skill directory and turn single-shot completions into guided working sessions.
+              More continuity per request means fewer restarts, fewer context resets, and tighter feedback loops.
             </p>
           </div>
         </ScrollReveal>
@@ -88,11 +88,11 @@ export function ROISection() {
                     <span>1 request = 1 task = context lost</span>
                   </div>
                   <div className="flex items-center gap-3">
-                    <span className="text-emerald-500 font-mono text-xs">With&nbsp;&nbsp;&nbsp;</span>
+                    <span className="text-emerald-500 font-mono text-xs">With FF</span>
                     <span>1 request = 5+ tasks = context preserved</span>
                   </div>
                   <div className="border-t pt-2 mt-2 font-medium text-[var(--foreground)]">
-                    Same request budget, 5× the output. Zero token waste on re-establishing context.
+                    Same request budget, more guided progress. Spend tokens on work, not on re-establishing context.
                   </div>
                 </div>
               </div>
@@ -106,7 +106,7 @@ export function ROISection() {
               </pre>
             </CodeEditor>
             <p className="text-xs text-center text-[var(--muted-foreground)] mt-3">
-              Works with Cursor, Claude Code, and OpenCode
+              Works with Cursor, Claude Code, and OpenCode. See `install.md` for other layouts.
             </p>
           </ScrollReveal>
         </div>

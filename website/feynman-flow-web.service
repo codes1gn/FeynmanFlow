@@ -1,12 +1,12 @@
 [Unit]
-Description=Durable Request Product Website (Internal LAN)
+Description=Feynman Flow Product Website (Internal LAN)
 After=network.target
 
 [Service]
 Type=simple
 User=albert
-WorkingDirectory=/home/albert/durable-request/website
-ExecStart=/home/albert/durable-request/website/serve.sh
+WorkingDirectory=/home/albert/workspace/FeynmanFlow/website
+ExecStart=/home/albert/workspace/FeynmanFlow/website/serve.sh
 Restart=on-failure
 RestartSec=5
 StandardOutput=journal

@@ -42,9 +42,9 @@ export function FeatureMultiAgent() {
           <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
         </svg>
       }
-      title="Works Everywhere"
+      title="One Pattern, Multiple Agents"
       subtitle="Multi-Agent Compatibility"
-      description="Auto-detects your environment and uses the right tool. One SKILL.md, all platforms — including Cursor CLI with true blocking checkpoints via tmux split panes."
+      description="Feynman Flow adapts to the runtime it finds: editor widgets, terminal prompts, OpenCode questions, or tmux-backed CLI checkpoints. One skill, consistent continuation behavior."
       reversed
     >
       <div className="space-y-3">

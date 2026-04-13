@@ -24,15 +24,15 @@ export function FeatureSkillDemo() {
           <line x1="16" y1="17" x2="8" y2="17" />
         </svg>
       }
-      title="One File. Infinite Loops."
-      subtitle="Skill-Powered Checkpoints"
-      description="Drop a single SKILL.md into your project. The agent reads it, internalizes the rules, and never ends silently again. Every task completion becomes an interactive checkpoint — in the editor, CLI, or anywhere."
+      title="One Skill. Continuous Flow."
+      subtitle="Feynman Flow Checkpoints"
+      description="Drop a single SKILL.md into your project and teach the agent to stop at the right moments. Each natural completion becomes a structured checkpoint in the editor, CLI, or any tool-enabled environment."
     >
       <div className="space-y-4">
         <ScrollReveal delay={0.2}>
           <div className="relative">
             <div className="absolute -top-2 left-3 px-2 py-0.5 bg-red-500/90 text-white text-xs font-semibold rounded z-10">
-              Without durable-request
+              Without Feynman Flow
             </div>
             <CodeEditor filename="before.session">
               <pre className="text-[var(--foreground)] text-xs opacity-60">
@@ -45,7 +45,7 @@ export function FeatureSkillDemo() {
         <ScrollReveal delay={0.3}>
           <div className="relative">
             <div className="absolute -top-2 left-3 px-2 py-0.5 bg-emerald-500 text-white text-xs font-semibold rounded z-10">
-              With durable-request (Editor)
+              With Feynman Flow (Editor)
             </div>
             <div className="rounded-xl border bg-[var(--card)] overflow-hidden">
               <div className="flex items-center gap-2 px-3 py-1.5 border-b bg-[var(--muted)]">
@@ -59,7 +59,7 @@ export function FeatureSkillDemo() {
         <ScrollReveal delay={0.4}>
           <div className="relative">
             <div className="absolute -top-2 left-3 px-2 py-0.5 bg-cyan-500 text-white text-xs font-semibold rounded z-10">
-              With durable-request (CLI + tmux)
+              With Feynman Flow (CLI + tmux)
             </div>
             <div className="rounded-xl border bg-[var(--card)] overflow-hidden">
               <div className="flex items-center gap-2 px-3 py-1.5 border-b bg-[var(--muted)]">

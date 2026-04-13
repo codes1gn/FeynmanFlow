@@ -1,4 +1,4 @@
-# Durable Request — Example Session
+# Feynman Flow — Example Session
 
 > Exported from Cursor Agent session `df24bb15-b269-4e7a-973d-ce3f8830d2f5`
 > Project: `linkedin-promotion`
@@ -7,13 +7,13 @@
 
 ## User (Turn 1)
 
-/durable-request write a blog post for me on the figures within this folder, I want to post on linkedin to express happiness
+/feynman-flow write a blog post for me on the figures within this folder, I want to post on linkedin to express happiness
 
 ---
 
 ## Assistant (Turn 1)
 
-I'll start by reading the durable-request skill and exploring the figures in this folder.
+I'll start by reading the feynman-flow skill and exploring the figures in this folder.
 
 **Tool: `Glob`**
 Pattern: `**/*`
@@ -117,7 +117,7 @@ The post is written from the perspective of Heng Shi (first author, University o
 {
   "todos": [
     {
-      "id": "durable-checkpoint",
+      "id": "feynman-checkpoint",
       "content": "Present interactive checkpoint to user",
       "status": "in_progress"
     }
@@ -129,7 +129,7 @@ The post is written from the perspective of Heng Shi (first author, University o
 **Tool: `Shell`**
 _Checkpoint for user feedback_
 ```bash
-bash /home/albert/.cursor/skills/durable-request/checkpoint.sh \
+bash /home/albert/.cursor/skills/feynman-flow/checkpoint.sh \
   "LinkedIn blog post written to linkedin-post.md. What would you like to do next?" \
   "Edit the tone or wording" \
   "Make it shorter / more concise" \
@@ -143,7 +143,7 @@ bash /home/albert/.cursor/skills/durable-request/checkpoint.sh \
 
 ## Assistant (Turn 1)
 
-**[durable-request]** Called `checkpoint.sh` — user responded: "Make it shorter / more concise". Continuing.
+**[feynman-flow]** Called `checkpoint.sh` — user responded: "Make it shorter / more concise". Continuing.
 
 Let me tighten up the post.
 
@@ -196,7 +196,7 @@ Trimmed from ~180 words down to ~100 — much punchier for LinkedIn.
 {
   "todos": [
     {
-      "id": "durable-checkpoint",
+      "id": "feynman-checkpoint",
       "content": "Present interactive checkpoint to user",
       "status": "in_progress"
     }
@@ -208,7 +208,7 @@ Trimmed from ~180 words down to ~100 — much punchier for LinkedIn.
 **Tool: `Shell`**
 _Checkpoint for user feedback_
 ```bash
-bash /home/albert/.cursor/skills/durable-request/checkpoint.sh \
+bash /home/albert/.cursor/skills/feynman-flow/checkpoint.sh \
   "Shortened the LinkedIn post (~100 words). What would you like to do next?" \
   "Edit the tone or wording further" \
   "Make it even shorter" \
@@ -221,7 +221,7 @@ bash /home/albert/.cursor/skills/durable-request/checkpoint.sh \
 
 ## Assistant (Turn 1)
 
-**[durable-request]** Called `checkpoint.sh` — user responded with custom input: "I am Heng Shi, write from my personal view". Continuing.
+**[feynman-flow]** Called `checkpoint.sh` — user responded with custom input: "I am Heng Shi, write from my personal view". Continuing.
 
 The post is already written from Heng Shi's perspective (first-person "our paper", "my co-authors"), but let me make it feel more personal and authentic.
 
@@ -278,7 +278,7 @@ Shifted to first-person singular ("I", "my", "to me") and added personal touches
 {
   "todos": [
     {
-      "id": "durable-checkpoint",
+      "id": "feynman-checkpoint",
       "content": "Present interactive checkpoint to user",
       "status": "in_progress"
     }
@@ -290,7 +290,7 @@ Shifted to first-person singular ("I", "my", "to me") and added personal touches
 **Tool: `Shell`**
 _Checkpoint for user feedback_
 ```bash
-bash /home/albert/.cursor/skills/durable-request/checkpoint.sh \
+bash /home/albert/.cursor/skills/feynman-flow/checkpoint.sh \
   "Updated post to Heng Shi's personal voice. What would you like to do next?" \
   "Edit the tone or wording further" \
   "Make it shorter" \
@@ -303,7 +303,7 @@ bash /home/albert/.cursor/skills/durable-request/checkpoint.sh \
 
 ## Assistant (Turn 1)
 
-**[durable-request]** Called `checkpoint.sh` — user responded: "Make it shorter". Continuing.
+**[feynman-flow]** Called `checkpoint.sh` — user responded: "Make it shorter". Continuing.
 
 **Tool: `Write`**
 Writing to: `/home/albert/workspace/linkedin-promotion/linkedin-post.md`
@@ -348,7 +348,7 @@ Thank you to my brilliant co-authors: Lurui Fang, Xiaoyang Chen, Chenghong Gu, K
 {
   "todos": [
     {
-      "id": "durable-checkpoint",
+      "id": "feynman-checkpoint",
       "content": "Present interactive checkpoint to user",
       "status": "in_progress"
     }
@@ -360,7 +360,7 @@ Thank you to my brilliant co-authors: Lurui Fang, Xiaoyang Chen, Chenghong Gu, K
 **Tool: `Shell`**
 _Checkpoint for user feedback_
 ```bash
-bash /home/albert/.cursor/skills/durable-request/checkpoint.sh \
+bash /home/albert/.cursor/skills/feynman-flow/checkpoint.sh \
   "Shortened to ~80 words. What would you like to do next?" \
   "Tweak the wording" \
   "Even shorter" \
@@ -372,7 +372,7 @@ bash /home/albert/.cursor/skills/durable-request/checkpoint.sh \
 
 ## Assistant (Turn 1)
 
-**[durable-request]** Called `checkpoint.sh` — user responded with custom input: framing it as two recognition awards received in one month, ranking the long-horizon O-DATAMAP award slightly heavier. Continuing.
+**[feynman-flow]** Called `checkpoint.sh` — user responded with custom input: framing it as two recognition awards received in one month, ranking the long-horizon O-DATAMAP award slightly heavier. Continuing.
 
 **Tool: `Write`**
 Writing to: `/home/albert/workspace/linkedin-promotion/linkedin-post.md`
@@ -421,7 +421,7 @@ Thank you to my co-authors: Lurui Fang, Xiaoyang Chen, Chenghong Gu, Kang Ma, Xi
 {
   "todos": [
     {
-      "id": "durable-checkpoint",
+      "id": "feynman-checkpoint",
       "content": "Present interactive checkpoint to user",
       "status": "in_progress"
     }
@@ -433,7 +433,7 @@ Thank you to my co-authors: Lurui Fang, Xiaoyang Chen, Chenghong Gu, Kang Ma, Xi
 **Tool: `Shell`**
 _Checkpoint for user feedback_
 ```bash
-bash /home/albert/.cursor/skills/durable-request/checkpoint.sh \
+bash /home/albert/.cursor/skills/feynman-flow/checkpoint.sh \
   "Reframed as two awards in one month, O-DATAMAP weighted heavier. What next?" \
   "Tweak the wording" \
   "Make it shorter" \
@@ -445,7 +445,7 @@ bash /home/albert/.cursor/skills/durable-request/checkpoint.sh \
 
 ## Assistant (Turn 1)
 
-**[durable-request]** Called `checkpoint.sh` — user responded: "first one be slightly concise, no numbers". Continuing.
+**[feynman-flow]** Called `checkpoint.sh` — user responded: "first one be slightly concise, no numbers". Continuing.
 
 **Tool: `Write`**
 Writing to: `/home/albert/workspace/linkedin-promotion/linkedin-post.md`
@@ -494,7 +494,7 @@ Thank you to my co-authors: Lurui Fang, Xiaoyang Chen, Chenghong Gu, Kang Ma, Xi
 {
   "todos": [
     {
-      "id": "durable-checkpoint",
+      "id": "feynman-checkpoint",
       "content": "Present interactive checkpoint to user",
       "status": "in_progress"
     }
@@ -506,7 +506,7 @@ Thank you to my co-authors: Lurui Fang, Xiaoyang Chen, Chenghong Gu, Kang Ma, Xi
 **Tool: `Shell`**
 _Checkpoint for user feedback_
 ```bash
-bash /home/albert/.cursor/skills/durable-request/checkpoint.sh \
+bash /home/albert/.cursor/skills/feynman-flow/checkpoint.sh \
   "O-DATAMAP section shortened, numbers removed. What next?" \
   "Tweak the wording" \
   "Make it shorter" \
@@ -518,7 +518,7 @@ bash /home/albert/.cursor/skills/durable-request/checkpoint.sh \
 
 ## Assistant (Turn 1)
 
-**[durable-request]** Called `checkpoint.sh` — user responded: "first my 10-year vintage paper as xxx". Continuing.
+**[feynman-flow]** Called `checkpoint.sh` — user responded: "first my 10-year vintage paper as xxx". Continuing.
 
 I understand — you want the O-DATAMAP part to reference the specific paper by name. Let me check if there's a specific paper title associated with the load forecasting work. Based on the O-DATAMAP screenshot, it mentions "pooling deep RNN" for "household load uncertainty." Let me update accordingly — referring to it as your 10-year vintage paper.
 
@@ -569,7 +569,7 @@ Thank you to my co-authors: Lurui Fang, Xiaoyang Chen, Chenghong Gu, Kang Ma, Xi
 {
   "todos": [
     {
-      "id": "durable-checkpoint",
+      "id": "feynman-checkpoint",
       "content": "Present interactive checkpoint to user",
       "status": "in_progress"
     }
@@ -581,7 +581,7 @@ Thank you to my co-authors: Lurui Fang, Xiaoyang Chen, Chenghong Gu, Kang Ma, Xi
 **Tool: `Shell`**
 _Checkpoint for user feedback_
 ```bash
-bash /home/albert/.cursor/skills/durable-request/checkpoint.sh \
+bash /home/albert/.cursor/skills/feynman-flow/checkpoint.sh \
   "Updated to reference '10-year vintage paper'. What next?" \
   "Tweak the wording" \
   "Add the specific paper title for the vintage paper" \
@@ -593,14 +593,14 @@ bash /home/albert/.cursor/skills/durable-request/checkpoint.sh \
 
 ## Assistant (Turn 1)
 
-**[durable-request]** Called `checkpoint.sh` — user responded: "Done — looks good". Finishing up.
+**[feynman-flow]** Called `checkpoint.sh` — user responded: "Done — looks good". Finishing up.
 
 **Tool: `TodoWrite`**
 ```json
 {
   "todos": [
     {
-      "id": "durable-checkpoint",
+      "id": "feynman-checkpoint",
       "content": "Present interactive checkpoint to user",
       "status": "completed"
     }

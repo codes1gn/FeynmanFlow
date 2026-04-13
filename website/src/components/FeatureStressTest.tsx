@@ -17,7 +17,7 @@ export function FeatureStressTest() {
       }
       title="Proven at Scale"
       subtitle="Stress-Tested to 300+ Steps"
-      description="142 A/B subagent experiments. 672 total treatment steps. Two 300-step stress tests. Plus: 60 CLI checkpoint continuations across 3 response types. Zero degradation anywhere."
+      description="Feynman Flow was benchmarked through 142 A/B subagent experiments, 672 treatment steps, two 300-step stress tests, and 60 CLI continuations across three response types without drift."
     >
       <div className="space-y-6">
         <ScrollReveal delay={0.2}>

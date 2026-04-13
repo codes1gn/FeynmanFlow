@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { CodeEditor } from "./CodeEditor";
 import mascotLogo from "../assets/durable-request-mascot-logo.png";
-import exampleSessionRaw from "../assets/durable-request-example.md?raw";
+import exampleSessionRaw from "../assets/feynman-flow-example.md?raw";
 
 function ValuePillar({
   icon,
@@ -105,7 +105,7 @@ export function Hero() {
             transition={{ duration: 0.5 }}
             className="mb-4"
           >
-            <img src={mascotLogo} alt="DurableRequest mascot" className="w-24 h-24 sm:w-28 sm:h-28" />
+            <img src={mascotLogo} alt="Feynman Flow mascot" className="w-24 h-24 sm:w-28 sm:h-28" />
           </motion.div>
 
           <motion.div
@@ -114,7 +114,7 @@ export function Hero() {
             transition={{ duration: 0.5, delay: 0.05 }}
             className="text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight mb-3 text-gradient"
           >
-            DurableRequest
+            Feynman Flow
           </motion.div>
 
           <motion.div
@@ -125,7 +125,7 @@ export function Hero() {
           >
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
             <span className="text-[var(--muted-foreground)]">
-              Zero dependencies — one file
+              Checkpoint-driven collaboration
             </span>
           </motion.div>
 
@@ -135,10 +135,7 @@ export function Hero() {
             transition={{ duration: 0.5, delay: 0.15 }}
             className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight max-w-3xl leading-[1.2] text-[var(--muted-foreground)]"
           >
-            Your Agent{" "}
-            <span className="text-gradient font-extrabold text-[var(--foreground)]">Requests</span>
-            {" "}Should Give You More{" "}
-            <span className="text-gradient font-extrabold text-[var(--foreground)]">Value</span>
+            Keep the agent moving. <span className="text-gradient font-extrabold text-[var(--foreground)]">Keep the user involved.</span>
           </motion.h1>
 
           <motion.p
@@ -147,8 +144,8 @@ export function Hero() {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="mt-6 text-lg sm:text-xl text-[var(--muted-foreground)] max-w-3xl leading-relaxed"
           >
-            A single skill file that transforms AI agents from one-shot tools into
-            interactive partners. Work, checkpoint, respond, repeat — all in one request.
+            Feynman Flow turns natural stopping points into structured checkpoints.
+            The result is a tighter work loop: do work, ask, adapt, continue.
           </motion.p>
 
           <motion.div
@@ -163,14 +160,14 @@ export function Hero() {
                          hover:bg-accent-600 transition-all shadow-lg shadow-accent-500/25
                          hover:shadow-accent-500/40"
             >
-              Get Started — It's One File
+              Install Feynman Flow
             </a>
             <a
               href="#features"
               className="px-8 py-3.5 text-sm font-semibold border rounded-xl
                          hover:bg-[var(--muted)] transition-all"
             >
-              See How It Works
+              Explore the Flow
             </a>
           </motion.div>
         </div>
@@ -190,18 +187,18 @@ export function Hero() {
                 <polyline points="16 7 22 7 22 13" />
               </svg>
             }
-            badge="For Teams & Managers"
-            title="Maximize Cursor Team Plan ROI"
+            badge="For Teams & Leads"
+            title="Get More Useful Work Per Request"
             points={[
-              { strong: "Dev at full pace", rest: " — agents work continuously, not one-shot-and-gone" },
-              { strong: "Longer sessions", rest: " — 5× to 10× more productive cycles per request" },
-              { strong: "Zero wasted context", rest: " — no re-prompting, no lost state between requests" },
-              { strong: "Compound productivity", rest: " — each loop iteration builds on everything before" },
+              { strong: "Less restart overhead", rest: " — one request can cover several guided iterations" },
+              { strong: "Higher signal", rest: " — feedback arrives at the moment decisions are needed" },
+              { strong: "Context retention", rest: " — the same request keeps prior decisions alive" },
+              { strong: "Better supervision", rest: " — users can steer before mistakes snowball" },
             ]}
             metrics={[
-              { value: "5×", label: "Session duration" },
-              { value: "10×", label: "Peak output" },
-              { value: "0", label: "Idle turns" },
+              { value: "5×", label: "Task cycles" },
+              { value: "100%", label: "Checkpoint rate" },
+              { value: "0", label: "Silent endings" },
             ]}
           />
           <ValuePillar
@@ -214,12 +211,12 @@ export function Hero() {
               </svg>
             }
             badge="For Developers"
-            title="Reveal the Agent's Black Box"
+            title="Make Agent Work Inspectable"
             points={[
-              { strong: "Fine-grained control", rest: " — steer the agent at every checkpoint, not just at the start" },
-              { strong: "More discussion", rest: " — align on approach before the agent writes 200 wrong lines" },
-              { strong: "More feedback loops", rest: " — knowledge aligns incrementally, not retroactively" },
-              { strong: "True peer-coding experience", rest: " — a real back-and-forth, not a monologue" },
+              { strong: "Fine-grained control", rest: " — redirect the agent at every checkpoint, not only at kickoff" },
+              { strong: "Earlier corrections", rest: " — catch wrong assumptions before they spread through the codebase" },
+              { strong: "Incremental alignment", rest: " — the agent learns your intent through repeated short loops" },
+              { strong: "Real collaboration", rest: " — the workflow feels closer to peer work than fire-and-forget prompting" },
             ]}
             metrics={[
               { value: "∞", label: "Checkpoints" },
@@ -237,12 +234,12 @@ export function Hero() {
           className="mt-16 w-full max-w-4xl mx-auto"
         >
           <h2 className="text-xl font-bold mb-2 text-center">
-            Real Session — 6 Checkpoints, 1 Request
+            Real Session — 6 Checkpoints, 1 Flow
           </h2>
           <p className="text-sm text-[var(--muted-foreground)] text-center mb-4 max-w-2xl mx-auto">
             An actual Cursor CLI session where the agent writes a LinkedIn post,
-            then iterates through 6 checkpoint loops — shortening, reframing, adjusting tone —
-            all in a single request with full context.
+            then iterates through six checkpoint turns without losing the thread.
+            One request, full context, multiple user-guided refinements.
           </p>
           <CodeEditor filename="cursor-agent session — exported from real run (df24bb15)">
             <pre className="text-[var(--foreground)] text-xs sm:text-sm max-h-[500px] overflow-y-auto leading-relaxed">

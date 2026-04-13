@@ -11,8 +11,8 @@ export function FeatureTodoGuardrail() {
         </svg>
       }
       title="Double-Lock Guardrail"
-      subtitle="TodoWrite + AskQuestion"
-      description="TodoWrite anchors the checkpoint as an in-progress obligation. AskQuestion blocks the turn. Together they form a double-lock — even if AskQuestion fails, the agent cannot end silently because the todo forces it to address the failure."
+      subtitle="TodoWrite + Interactive Checkpoint"
+      description="TodoWrite anchors the checkpoint as unfinished work. The interactive question tool blocks the turn. Together they create a durable guardrail: even if the checkpoint tool fails, the agent still has to address the unfinished checkpoint explicitly."
       reversed
     >
       <div className="space-y-4">
@@ -26,22 +26,22 @@ export function FeatureTodoGuardrail() {
                 <code>{`┌─────────── SAME TOOL CALL BATCH ───────────┐
 │                                              │
 │  TodoWrite([{                                │
-│    id: "durable-checkpoint",                 │
+│    id: "feynman-checkpoint",                │
 │    content: "Present checkpoint",            │
 │    status: "in_progress"     ← structural    │
 │  }])                           anchor        │
 │                                              │
-│  AskQuestion({                               │
+│  question({                                  │
 │    title: "Task Checkpoint",                 │
 │    questions: [...]          ← blocks turn   │
 │  })                                          │
 │                                              │
 └──────────────────────────────────────────────┘
 
-If AskQuestion succeeds → user responds → continue
-If AskQuestion fails   → todo stays in_progress
-                       → agent MUST address it
-                       → verbose fallback message`}</code>
+If the checkpoint tool succeeds → user responds → continue
+If the checkpoint tool fails    → todo stays in_progress
+                                → agent MUST address it
+                                → explicit fallback message`}</code>
               </pre>
             </div>
           </div>

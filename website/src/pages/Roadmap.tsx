@@ -197,9 +197,9 @@ export function Roadmap() {
             Roadmap
           </h1>
           <p className="text-lg text-[var(--muted-foreground)] max-w-2xl">
-            durable-request is evolving from a single skill into a{" "}
-            <span className="text-[var(--foreground)] font-semibold">zero-config safety net for AI coding</span>.
-            We focus on problems that IDE vendors won't solve — the gaps between "the agent finished" and "the code is actually safe."
+            Feynman Flow is evolving from a single skill into a{" "}
+            <span className="text-[var(--foreground)] font-semibold">practical checkpoint layer for AI coding</span>.
+            The focus is the gap between "the agent finished" and "the user is actually ready to move on."
           </p>
 
           <div className="flex flex-wrap gap-5 mt-8">
